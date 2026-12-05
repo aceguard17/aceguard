@@ -1212,42 +1212,34 @@ const ContactForm = ({ contact }: { contact: SiteData["contact"] }) => {
     setIsSent(false);
 
     const requestData = {
+      access_key: "59c1e48d-e7ab-4950-a099-eb13fc6d9f06",
+      subject: `[에이스가드] 상담 문의 (${trimmedName})`,
+      from_name: "에이스가드 상담문의",
       name: trimmedName,
       phone: trimmedPhone,
     };
 
-    console.log("전송 시작:", requestData);
-    console.log(
-      "Webhook URL:",
-      "https://hook.eu1.make.com/e6t56rwr75twh5g9h3xwuyglacs5t6bj",
-    );
-
     try {
-      const response = await fetch(
-        "https://hook.eu1.make.com/e6t56rwr75twh5g9h3xwuyglacs5t6bj",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(requestData),
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
         },
-      );
+        body: JSON.stringify(requestData),
+      });
 
-      console.log("응답 상태:", response.status, response.statusText);
-      console.log("응답 헤더:", Object.fromEntries(response.headers.entries()));
-
-      // 응답 본문을 한 번만 읽기
-      let responseText = "";
-      try {
-        responseText = await response.text();
-        console.log("응답 본문:", responseText || "(빈 응답)");
-      } catch (readError) {
-        console.warn("응답 본문 읽기 실패:", readError);
+      const responseText = await response.text();
+      let responseData: { success?: boolean; message?: string } | null = null;
+      if (responseText) {
+        try {
+          responseData = JSON.parse(responseText);
+        } catch {
+          responseData = null;
+        }
       }
 
-      if (response.ok) {
-        console.log("✅ 전송 성공!");
+      if (response.ok && responseData?.success) {
         // NAVER 전환 스크립트 - 신청완료(lead) 전송
         if (
           typeof window !== "undefined" &&
@@ -1264,9 +1256,11 @@ const ContactForm = ({ contact }: { contact: SiteData["contact"] }) => {
         setPhone("");
         setIsSent(true);
       } else {
-        console.error("❌ 서버 응답 에러:", response.status, responseText);
+        const serverError =
+          responseData?.message || responseText || "서버에서 응답이 없습니다.";
+        console.error("❌ 서버 응답 에러:", response.status, serverError);
         alert(
-          `전송에 실패했습니다. (상태 코드: ${response.status})\n\n에러 메시지: ${responseText || "서버에서 응답이 없습니다."}`,
+          `전송에 실패했습니다. (상태 코드: ${response.status})\n\n에러 메시지: ${serverError}`,
         );
       }
     } catch (error) {
@@ -1489,7 +1483,7 @@ const ContactForm = ({ contact }: { contact: SiteData["contact"] }) => {
               </div>
             </div>
 
-            {/* SMS Sending Form */}
+            {/* Contact Inquiry Form (Web3Forms) */}
             <div className="w-full">
               <form
                 onSubmit={handleSubmit}
