@@ -330,7 +330,7 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
       <div className="relative h-[380px] flex items-center px-6 overflow-hidden bg-black">
         <img
           src={fourStageDetail?.image || `${R2_BASE}/01-02-에이스가드-국제정상회의-APEC-SOM1-경호.png`}
-          alt={meta.title}
+          alt={`에이스가드 ${meta.title.split(' | ')[0]} 경호 현장`}
           className="absolute inset-0 w-full h-full object-cover opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#00050D] via-black/50 to-black/75" />
@@ -380,7 +380,7 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
               <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
                 <img
                   src={fourStageDetail.image}
-                  alt={fourStageDetail.title}
+                  alt={`에이스가드 ${fourStageDetail.title} - ${fourStageDetail.subtitle}`}
                   className="w-full aspect-[4/3] object-cover"
                 />
               </div>
@@ -487,7 +487,7 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
                     <div className="aspect-video overflow-hidden bg-neutral-900">
                       <img
                         src={service.image}
-                        alt={service.title}
+                        alt={`에이스가드 ${service.title} 경호 서비스 현장`}
                         className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                       />
                     </div>

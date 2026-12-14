@@ -232,7 +232,12 @@ const PortfolioDetailPage = () => {
                 {item.summary}
               </p>
             </div>
-            <RichContent content={item.content} />
+            <RichContent
+              content={item.content}
+              fallbackAlt={`에이스가드 ${item.category ? `${item.category} ` : ''}수행실적 - ${
+                item.title || '경호 현장'
+              } 상세 이미지`}
+            />
           </section>
 
           {/* Images Grid */}
@@ -249,7 +254,9 @@ const PortfolioDetailPage = () => {
                 >
                   <img
                     src={img}
-                    alt={`${item.title} capture ${idx + 1}`}
+                    alt={`에이스가드 ${item.category ? `${item.category} ` : ''}수행실적 - ${
+                      item.title || '경호 현장'
+                    } 현장 사진 ${idx + 1}`}
                     className="w-full h-auto block"
                   />
                 </motion.figure>

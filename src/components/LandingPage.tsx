@@ -23,6 +23,7 @@ import KakaoFloatingButton from './KakaoFloatingButton';
 
 interface PortfolioCase {
   title: string;
+  alt: string;
   location: string;
   desc: string;
   img: string;
@@ -74,6 +75,7 @@ const INITIAL_DATA: SiteData = {
   cases: [
     {
       title: '01. 국제 정상회의 (APEC)',
+      alt: '에이스가드 APEC 정상회의 의전경호 현장',
       location: '제주 / APEC',
       desc: '본행사, SOM1, SOM2, SOM3',
       img: `${R2_BASE}/01-01-에이스가드-국제정상회의-APEC-본행사-경호.png`,
@@ -88,6 +90,7 @@ const INITIAL_DATA: SiteData = {
     },
     {
       title: '02. 축제 및 문화 페스티벌',
+      alt: '에이스가드 대규모 축제 및 문화 페스티벌 안전경호 현장',
       location: '노원 / 안산 / 광명 / 전주 / 괴산 / 국악 / 과천',
       desc: '노원탈축제 / 안산거리축제 / 광명페스티벌 / 전주가맥축제 / 괴산축제 / 국악 축제 / 과천축제',
       img: `${R2_BASE}/02-05-에이스가드-노원탈축제-행사경호.jpg`,
@@ -113,6 +116,7 @@ const INITIAL_DATA: SiteData = {
     },
     {
       title: '03. 콘서트 & 월드투어',
+      alt: '에이스가드 콘서트 및 월드투어 아티스트 밀착 경호 현장',
       location: 'SEOUL / WORLD TOUR',
       desc: '에일리 / 팬텀싱어 / 부활 / 불타는 트롯맨',
       img: `${R2_BASE}/03-02-에이스가드-에일리-콘서트-행사경호.jpg`,
@@ -127,6 +131,7 @@ const INITIAL_DATA: SiteData = {
     },
     {
       title: '04. 스포츠 & 팬미팅 & 행사경호',
+      alt: '에이스가드 스포츠·팬미팅·대형 행사 VIP 의전경호 현장',
       location: 'SPORTS / EVENT / EXCLUSIVE',
       desc: '수원스타필드오프닝 / 신한동해오전 골프대회 / 전국노래자랑 / 송가인 팬미팅 / LPGA 선수권대회 / 인천포럼 / 평창올림픽 / 스포츠행사경호 / 새마을금고 열린음악회',
       img: `${R2_BASE}/04-04-에이스가드-수원스타필드-오프닝-행사경호.jpg`,
@@ -156,6 +161,7 @@ const INITIAL_DATA: SiteData = {
     },
     {
       title: '05. 기업 V.I.P 프로토콜',
+      alt: '에이스가드 기업 VIP 수행경호 및 주주총회 보안 프로토콜',
       location: 'KICCOF / Hanjin Kal / LG / MBN',
       desc: 'KICCOF 행사 / 한진칼 주주총회 / LG 주주총회 / 전시장 및 박람회 / MBN Y 포럼 / 와인페스타 / 주주총회',
       img: `${R2_BASE}/05-01-에이스가드-KICCOF-행사-VIP경호.jpg`,
@@ -181,6 +187,7 @@ const INITIAL_DATA: SiteData = {
     },
     {
       title: '06. 프라이빗 신변보호',
+      alt: '에이스가드 프라이빗 1대1 전담 신변보호 및 법정동행 경호',
       location: 'PRIVATE / 1:1',
       desc: '1:1 전담 신변보호 서비스 / 시설보안 / 법정동행',
       img: `${R2_BASE}/06-01-에이스가드-1대1-전담-신변보호.jpg`,
@@ -363,7 +370,7 @@ const PortfolioSection = ({ cases }: { cases: PortfolioCase[] }) => {
             >
               <img
                 src={item.img}
-                alt={item.title}
+                alt={item.alt}
                 className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-700 grayscale group-hover:grayscale-0"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
@@ -435,7 +442,9 @@ const PortfolioSection = ({ cases }: { cases: PortfolioCase[] }) => {
             <div className="w-full aspect-video md:aspect-[21/9] bg-neutral-900 overflow-hidden border border-white/10 shadow-2xl">
               <img
                 src={cases[activeProjectIndex].images[activeImageIndex]}
-                alt="Project Focus"
+                alt={`${cases[activeProjectIndex].alt} - ${
+                  cases[activeProjectIndex].imageDetails?.[activeImageIndex] || '대표 현장'
+                }`}
                 className="w-full h-full object-cover animate-in zoom-in-95 duration-500"
               />
             </div>
@@ -485,6 +494,9 @@ const PortfolioSection = ({ cases }: { cases: PortfolioCase[] }) => {
                   <div className="w-full h-full relative">
                     <img
                       src={img}
+                      alt={`${cases[activeProjectIndex].alt} - ${
+                        cases[activeProjectIndex].imageDetails?.[i] || `현장 사진 ${i + 1}`
+                      } 썸네일`}
                       className="w-full h-full object-cover block"
                     />
                     {activeImageIndex !== i && (

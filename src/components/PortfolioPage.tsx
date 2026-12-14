@@ -108,7 +108,7 @@ const PortfolioPage = () => {
       <div className="relative h-[400px] flex items-center px-6 overflow-hidden bg-black">
         <img
           src={DEFAULT_PORTFOLIO_THUMBNAIL}
-          alt="Portfolio Header Background"
+          alt="에이스가드 수행실적 아카이브 APEC 정상회의 의전경호 현장"
           className="absolute inset-0 w-full h-full object-cover opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#00050D] via-black/50 to-black/75" />
@@ -225,7 +225,9 @@ const PortfolioPage = () => {
                     >
                       <img
                         src={item.thumbnail_url || DEFAULT_PORTFOLIO_THUMBNAIL}
-                        alt={item.title}
+                        alt={`에이스가드 ${item.category ? `${item.category} ` : ''}수행실적 - ${
+                          item.title || '대표 경호 현장'
+                        }`}
                         className="w-full h-full object-cover object-center opacity-85 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F17]/90 via-transparent to-black/20" />

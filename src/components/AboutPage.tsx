@@ -339,7 +339,7 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
       <div className="relative h-[420px] flex items-center px-6 overflow-hidden bg-black">
         <img
           src={`${R2_BASE}/01-01-에이스가드-국제정상회의-APEC-본행사-경호.png`}
-          alt="에이스가드 회사소개 배경"
+          alt="에이스가드 회사소개 APEC 국제정상회의 의전경호 현장"
           className="absolute inset-0 w-full h-full object-cover opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/70" />
@@ -434,7 +434,7 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
             >
               <img
                 src={`${R2_BASE}/05-01-에이스가드-KICCOF-행사-VIP경호.jpg`}
-                alt="에이스가드 현장 경호 조직"
+                alt="에이스가드 경호사업부 및 전시보안사업부 KICCOF 행사 VIP 의전경호 현장"
                 className="w-full h-auto object-cover aspect-[4/3]"
               />
             </motion.div>
@@ -627,7 +627,7 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
                     <div className="aspect-[4/3] rounded-xl overflow-hidden border border-white/10 bg-neutral-950">
                       <img
                         src={cert.imageUrl}
-                        alt={cert.title}
+                        alt={`에이스가드 ${cert.title} (${cert.referenceNo}) 공식 인증 스캔본`}
                         className="w-full h-full object-cover"
                       />
                     </div>

@@ -217,14 +217,21 @@ const ColumnDetailPage = () => {
             <figure className="rounded-2xl overflow-hidden shadow-2xl bg-[#0B0F17] border border-white/10 mb-14">
               <img
                 src={column.image_url}
-                alt={column.title}
+                alt={`에이스가드 ${column.category ? `${column.category} ` : ''}경호·보안 가이드 - ${
+                  column.title || '경호 현장'
+                }`}
                 className="w-full h-auto max-h-[540px] object-cover block"
               />
             </figure>
           )}
 
           <section aria-label="칼럼 본문" className="mb-20">
-            <RichContent content={column.content} />
+            <RichContent
+              content={column.content}
+              fallbackAlt={`에이스가드 ${column.category ? `${column.category} ` : ''}가이드 - ${
+                column.title || '경호·보안 가이드'
+              } 본문 이미지`}
+            />
           </section>
 
           {faqs.length > 0 && (

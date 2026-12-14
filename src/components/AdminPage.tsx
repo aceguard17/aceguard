@@ -1743,7 +1743,11 @@ const AdminPage = () => {
                     <div className="mt-3 relative w-48 aspect-[16/10] rounded-xl overflow-hidden border border-gray-200">
                       <img
                         src={columnForm.image_url}
-                        alt="Preview"
+                        alt={
+                          columnForm.title
+                            ? `${columnForm.title} 대표 이미지 미리보기`
+                            : '에이스가드 칼럼 대표 이미지 미리보기'
+                        }
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -2242,7 +2246,11 @@ const AdminPage = () => {
                     <div className="mt-3 w-48 aspect-[4/3] rounded-xl overflow-hidden border border-gray-200">
                       <img
                         src={portfolioForm.thumbnail_url}
-                        alt="Thumbnail Preview"
+                        alt={
+                          portfolioForm.title
+                            ? `${portfolioForm.title} 썸네일 미리보기`
+                            : '에이스가드 수행실적 썸네일 미리보기'
+                        }
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -2307,7 +2315,15 @@ const AdminPage = () => {
                           key={idx}
                           className="relative group rounded-xl overflow-hidden border border-gray-200 aspect-[4/3] bg-gray-50"
                         >
-                          <img src={url} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover" />
+                          <img
+                            src={url}
+                            alt={
+                              portfolioForm.title
+                                ? `${portfolioForm.title} 현장 갤러리 이미지 ${idx + 1}`
+                                : `수행실적 갤러리 이미지 ${idx + 1}`
+                            }
+                            className="w-full h-full object-cover"
+                          />
                           <button
                             type="button"
                             onClick={() =>
@@ -2385,7 +2401,7 @@ const AdminPage = () => {
                           {item.thumbnail_url && (
                             <img
                               src={item.thumbnail_url}
-                              alt={item.title}
+                              alt={item.title || '에이스가드 수행실적 썸네일'}
                               className="w-12 h-12 rounded-xl object-cover shrink-0 bg-gray-100"
                             />
                           )}

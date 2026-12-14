@@ -2,6 +2,24 @@ import React from 'react';
 
 interface RichContentProps {
   content: string;
+  fallbackAlt?: string;
+}
+
+const DEFAULT_CONTENT_IMAGE_ALT = '에이스가드 경호·보안 현장 이미지';
+
+function resolveKoreanImageAlt(
+  rawAlt: string | undefined,
+  fallbackAlt = DEFAULT_CONTENT_IMAGE_ALT
+): string {
+  const trimmed = (rawAlt ?? '').trim();
+  if (!trimmed) return fallbackAlt;
+  if (
+    /\.(png|jpe?g|webp|gif|svg|avif)$/i.test(trimmed) ||
+    /^(image|img|photo|capture|screenshot|pic)[-_ ]?\d*$/i.test(trimmed)
+  ) {
+    return fallbackAlt;
+  }
+  return trimmed;
 }
 
 type TableAlign = 'left' | 'center' | 'right';
@@ -291,7 +309,8 @@ function renderInlineNodes(
   text: string,
   keyPrefix: string,
   decodeEntities = false,
-  inheritColor = false
+  inheritColor = false,
+  fallbackAlt = DEFAULT_CONTENT_IMAGE_ALT
 ): React.ReactNode {
   if (!text) return null;
 
@@ -354,7 +373,7 @@ function renderInlineNodes(
             <img
               key={`${keyPrefix}-img-${keyIdx++}`}
               src={url}
-              alt={imgMatch[1].trim()}
+              alt={resolveKoreanImageAlt(imgMatch[1], fallbackAlt)}
               loading="lazy"
               className="my-4 w-full h-auto block rounded-2xl border border-white/10 shadow-xl bg-[#0B0F17]"
             />
@@ -588,11 +607,12 @@ function renderInlineNodes(
 function renderCellContent(
   content: string,
   isHtml: boolean | undefined,
-  keyPrefix: string
+  keyPrefix: string,
+  fallbackAlt = DEFAULT_CONTENT_IMAGE_ALT
 ): React.ReactNode {
   if (!content) return null;
   if (!isHtml || !/<(?:p|div|ul|ol)\b/i.test(content)) {
-    return renderInlineNodes(content, keyPrefix, Boolean(isHtml));
+    return renderInlineNodes(content, keyPrefix, Boolean(isHtml), false, fallbackAlt);
   }
 
   const parts: React.ReactNode[] = [];
@@ -1296,7 +1316,8 @@ function alignClass(align?: TableAlign): string {
 function renderListBlock(
   list: ListBlock,
   keyPrefix: string,
-  isNested = false
+  isNested = false,
+  fallbackAlt = DEFAULT_CONTENT_IMAGE_ALT
 ): React.ReactNode {
   const ListTag = list.type;
   const listStyleClass =
@@ -1312,15 +1333,21 @@ function renderListBlock(
     >
       {list.items.map((item, idx) => (
         <li key={`${keyPrefix}-li-${idx}`} className="pl-1">
-          {renderInlineNodes(item.text, `${keyPrefix}-li-${idx}`)}
-          {item.children && renderListBlock(item.children, `${keyPrefix}-li-${idx}-sub`, true)}
+          {renderInlineNodes(item.text, `${keyPrefix}-li-${idx}`, false, false, fallbackAlt)}
+          {item.children &&
+            renderListBlock(item.children, `${keyPrefix}-li-${idx}-sub`, true, fallbackAlt)}
         </li>
       ))}
     </ListTag>
   );
 }
 
-function renderBlock(block: Block, keyPrefix: string, insideQuote = false): React.ReactNode {
+function renderBlock(
+  block: Block,
+  keyPrefix: string,
+  insideQuote = false,
+  fallbackAlt = DEFAULT_CONTENT_IMAGE_ALT
+): React.ReactNode {
   switch (block.type) {
     case 'h2':
       return (
@@ -1368,7 +1395,7 @@ function renderBlock(block: Block, keyPrefix: string, insideQuote = false): Reac
           className="my-6 border-l-4 border-[#D4AF37] bg-[#0B0F17] px-5 py-4 rounded-r-xl text-[#E5E7EB] leading-[1.8] space-y-2.5"
         >
           {block.blocks.map((inner, idx) =>
-            renderBlock(inner, `${keyPrefix}-q-${idx}`, true)
+            renderBlock(inner, `${keyPrefix}-q-${idx}`, true, fallbackAlt)
           )}
         </blockquote>
       );
@@ -1381,7 +1408,7 @@ function renderBlock(block: Block, keyPrefix: string, insideQuote = false): Reac
         >
           <img
             src={block.url}
-            alt={block.alt}
+            alt={resolveKoreanImageAlt(block.alt, fallbackAlt)}
             loading="lazy"
             className="w-full h-auto block"
           />
@@ -1390,7 +1417,7 @@ function renderBlock(block: Block, keyPrefix: string, insideQuote = false): Reac
 
     case 'ul':
     case 'ol':
-      return renderListBlock(block, keyPrefix);
+      return renderListBlock(block, keyPrefix, false, fallbackAlt);
 
     case 'code':
       return (
@@ -1435,7 +1462,8 @@ function renderBlock(block: Block, keyPrefix: string, insideQuote = false): Reac
                           {renderCellContent(
                             cell.content,
                             cell.isHtml,
-                            `${keyPrefix}-hc-${rIdx}-${cIdx}`
+                            `${keyPrefix}-hc-${rIdx}-${cIdx}`,
+                            fallbackAlt
                           )}
                         </CellTag>
                       );
@@ -1468,7 +1496,8 @@ function renderBlock(block: Block, keyPrefix: string, insideQuote = false): Reac
                           {renderCellContent(
                             cell.content,
                             cell.isHtml,
-                            `${keyPrefix}-bc-${rIdx}-${cIdx}`
+                            `${keyPrefix}-bc-${rIdx}-${cIdx}`,
+                            fallbackAlt
                           )}
                         </CellTag>
                       );
@@ -1498,7 +1527,8 @@ function renderBlock(block: Block, keyPrefix: string, insideQuote = false): Reac
                           {renderCellContent(
                             cell.content,
                             cell.isHtml,
-                            `${keyPrefix}-fc-${rIdx}-${cIdx}`
+                            `${keyPrefix}-fc-${rIdx}-${cIdx}`,
+                            fallbackAlt
                           )}
                         </CellTag>
                       );
@@ -1518,18 +1548,19 @@ function renderBlock(block: Block, keyPrefix: string, insideQuote = false): Reac
           key={keyPrefix}
           className={insideQuote ? 'leading-[1.8] text-[#E5E7EB]' : 'leading-[1.85] text-[#E5E7EB]'}
         >
-          {renderInlineNodes(block.text, keyPrefix)}
+          {renderInlineNodes(block.text, keyPrefix, false, false, fallbackAlt)}
         </p>
       );
   }
 }
 
-const RichContent: React.FC<RichContentProps> = ({ content }) => {
+const RichContent: React.FC<RichContentProps> = ({ content, fallbackAlt }) => {
   const blocks = parseContentBlocks(content);
+  const resolvedFallback = fallbackAlt?.trim() || DEFAULT_CONTENT_IMAGE_ALT;
 
   return (
     <div className="space-y-6 text-[#E5E7EB] leading-relaxed text-[17px]">
-      {blocks.map((block, index) => renderBlock(block, `block-${index}`))}
+      {blocks.map((block, index) => renderBlock(block, `block-${index}`, false, resolvedFallback))}
     </div>
   );
 };

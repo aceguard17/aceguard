@@ -204,7 +204,7 @@ const ExpertisePage = ({ section = 'overview' }: { section?: ExpertiseSectionKey
       <div className="relative h-[380px] flex items-center px-6 overflow-hidden bg-black">
         <img
           src={`${R2_BASE}/04-09-에이스가드-평창올림픽-행사경호.jpg`}
-          alt={meta.title}
+          alt={`에이스가드 ${meta.title.split(' | ')[0]} 평창동계올림픽 경호 현장`}
           className="absolute inset-0 w-full h-full object-cover opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#00050D] via-black/50 to-black/75" />
@@ -303,7 +303,7 @@ const ExpertisePage = ({ section = 'overview' }: { section?: ExpertiseSectionKey
                       <div className="aspect-[16/9] rounded-xl overflow-hidden border border-white/10 bg-neutral-950">
                         <img
                           src={leader.scanMosaicUrl}
-                          alt={`${leader.name} 보유 자격증 증빙`}
+                          alt={`에이스가드 ${leader.name} 보유 경호 자격증 스캔본`}
                           className="w-full h-full object-cover"
                         />
                       </div>

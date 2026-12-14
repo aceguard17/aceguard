@@ -94,7 +94,7 @@ const FaqPage = () => {
       <div className="relative h-[360px] flex items-center px-6 overflow-hidden bg-black">
         <img
           src={`${R2_BASE}/05-03-에이스가드-MBN-Y-포럼-VIP경호.png`}
-          alt="FAQ Header Background"
+          alt="에이스가드 자주 묻는 질문(FAQ) MBN Y 포럼 VIP 의전경호 현장"
           className="absolute inset-0 w-full h-full object-cover opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#00050D] via-black/50 to-black/75" />
