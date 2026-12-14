@@ -3,10 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ace Guard | 대한민국 1% 프리미엄 보안</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>에이스가드 Ace Guard | 대한민국 1% 프리미엄 의전 및 보안 서비스</title>
+    <meta
+      name="description"
+      content="에이스가드(Ace Guard)는 경찰청 허가 제2088호 경호전문법인으로서 VIP 신변보호, 행사·공연 경호, 기업 의전, 시설·특수 경비 서비스를 제공합니다."
+      data-rh="true"
+    />
+    <meta
+      name="keywords"
+      content="에이스가드, Ace Guard, 신변보호, VIP 경호, 행사 경호, 공연 경호, 기업 의전, 주주총회 보안, 시설 경비, 특수 경비, 경찰청 허가 경호업체"
+    />
+    <meta property="og:title" content="에이스가드 Ace Guard | 대한민국 1% 프리미엄 의전 및 보안 서비스" data-rh="true" />
+    <meta
+      property="og:description"
+      content="경찰청 허가 제2088호 경호전문법인 에이스가드. 24시간 긴급출동 및 전담 신변보호, 국제 정상회의·콘서트·기업 VIP 의전 경호."
+      data-rh="true"
+    />
+    <meta property="og:type" content="website" data-rh="true" />
+    <meta property="og:image" content="https://pub-a11c239c13454aadbe0f2923d4dfeeb4.r2.dev/01-01-에이스가드-국제정상회의-APEC-본행사-경호.png" data-rh="true" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://www.aceguard.kr/" data-rh="true" />
+    <meta name="google-site-verification" content="sFrpGg9EhnEXllLSQo0A9VJEmZOVTztQ2AL7z6kOo_E" />
+    <meta name="naver-site-verification" content="e4e0ec62954eb0bb0feaa6c89344057d5331d6c1" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&display=swap"
       rel="stylesheet"
     />
     <link
@@ -15,125 +38,6 @@
       crossorigin
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
     />
-    <style>
-      :root {
-        --gold-gradient: linear-gradient(
-          90deg,
-          #d4af37 0%,
-          #fffacd 50%,
-          #bf9b30 100%
-        );
-        --deep-navy-black: #00050d;
-      }
-      body {
-        background-color: var(--deep-navy-black);
-        color: white;
-        font-family:
-          "Pretendard",
-          -apple-system,
-          BlinkMacSystemFont,
-          system-ui,
-          Roboto,
-          sans-serif;
-        overflow-x: hidden;
-      }
-      .font-cinzel {
-        font-family: "Cinzel", serif;
-      }
-      .text-gold-gradient {
-        background: var(--gold-gradient);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-      .border-gold {
-        border-image: var(--gold-gradient) 1;
-      }
-
-      @keyframes scrollUp {
-        0% {
-          transform: translateY(0);
-        }
-        100% {
-          transform: translateY(-50%);
-        }
-      }
-      .animate-scroll-up {
-        animation: scrollUp 40s linear infinite;
-      }
-      .animate-scroll-up:hover {
-        animation-play-state: paused;
-      }
-
-      /* Custom scrollbar */
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #00050d;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #bf9b30;
-        border-radius: 4px;
-      }
-
-      .gold-glow {
-        text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
-      }
-
-      /* YouTube Overlay Fix for Responsive Background */
-      .video-container {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        overflow: hidden;
-      }
-      .video-container iframe {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 100vw;
-        height: 56.25vw; /* 16:9 ratio based on width */
-        min-height: 100vh;
-        min-width: 177.77vh; /* 16:9 ratio based on height */
-      }
-
-      /* Mobile specific video height override to show ENTIRE video without cropping */
-      @media (max-width: 768px) {
-        .mobile-video-responsive {
-          height: auto !important;
-          aspect-ratio: 16/9;
-          min-height: 0 !important;
-        }
-        .video-container iframe {
-          width: 125% !important;
-          height: 125% !important;
-          min-width: 0 !important;
-          min-height: 0 !important;
-          top: 50% !important;
-          left: 50% !important;
-          transform: translate(-50%, -50%) !important;
-          position: absolute !important;
-        }
-      }
-    </style>
-    <script type="importmap">
-      {
-        "imports": {
-          "react": "https://esm.sh/react@19.0.0",
-          "react-dom": "https://esm.sh/react-dom@19.0.0",
-          "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
-          "lucide-react": "https://esm.sh/lucide-react@0.468.0?bundle",
-          "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-          "react/": "https://esm.sh/react@^19.2.3/"
-        }
-      }
-    </script>
-    <link rel="stylesheet" href="/index.css" />
 
     <!-- NAVER 공통 로그분석 스크립트 -->
     <script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
@@ -161,7 +65,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="./index.tsx"></script>
-    <script type="module" src="/index.tsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
