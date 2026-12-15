@@ -121,16 +121,11 @@
   min-width: 177.77vh;
 }
 
-/* Mobile specific video height override to show ENTIRE video without cropping */
-@media (max-width: 768px) {
-  .mobile-video-responsive {
-    height: auto !important;
-    aspect-ratio: 16/9;
-    min-height: 0 !important;
-  }
+/* Mobile specific video override to keep video contained cleanly inside 16:9 frame */
+@media (max-width: 767px) {
   .video-container iframe {
-    width: 125% !important;
-    height: 125% !important;
+    width: 100% !important;
+    height: 100% !important;
     min-width: 0 !important;
     min-height: 0 !important;
     top: 50% !important;

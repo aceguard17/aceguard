@@ -255,25 +255,35 @@ const INITIAL_DATA: SiteData = {
 
 const VideoSection = () => {
   return (
-    <section className="relative h-screen w-full overflow-hidden md:overflow-hidden overflow-visible bg-black mobile-video-responsive">
-      <div className="video-container">
-        <iframe
-          src="https://www.youtube.com/embed/Q8J32GSUdn4?autoplay=1&mute=1&loop=1&playlist=Q8J32GSUdn4&controls=0&showinfo=0&modestbranding=1&rel=0&enablejsapi=1"
-          title="에이스가드 메인 브랜드 영상"
-          frameBorder="0"
-          allow="autoplay; encrypted-media"
-          allowFullScreen
-          className="w-full h-full scale-125 md:scale-105"
-        ></iframe>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#00050D]"></div>
+    <div className="pt-16 md:pt-0 bg-[#00050D]">
+      <section className="relative w-full aspect-video md:aspect-auto md:h-screen overflow-hidden bg-black">
+        <div className="video-container">
+          <iframe
+            src="https://www.youtube.com/embed/Q8J32GSUdn4?autoplay=1&mute=1&loop=1&playlist=Q8J32GSUdn4&controls=0&showinfo=0&modestbranding=1&rel=0&enablejsapi=1"
+            title="에이스가드 메인 브랜드 영상"
+            frameBorder="0"
+            allow="autoplay; encrypted-media"
+            allowFullScreen
+            className="w-full h-full md:scale-105"
+          ></iframe>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#00050D]"></div>
+        </div>
+        <div className="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex-col items-center justify-center gap-2 animate-bounce">
+          <span className="text-white/60 text-xs tracking-wider uppercase font-light">
+            더 보기
+          </span>
+          <ChevronDown className="text-[#D4AF37] w-8 h-8" strokeWidth={1.5} />
+        </div>
+      </section>
+      <div className="flex md:hidden py-4 justify-center bg-[#00050D]">
+        <div className="flex flex-col items-center justify-center gap-1 animate-bounce">
+          <span className="text-white/60 text-xs tracking-wider uppercase font-light">
+            더 보기
+          </span>
+          <ChevronDown className="text-[#D4AF37] w-6 h-6" strokeWidth={1.5} />
+        </div>
       </div>
-      <div className="absolute -bottom-16 md:bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center justify-center gap-2 animate-bounce">
-        <span className="text-white/60 text-xs tracking-wider uppercase font-light">
-          더 보기
-        </span>
-        <ChevronDown className="text-[#D4AF37] w-8 h-8" strokeWidth={1.5} />
-      </div>
-    </section>
+    </div>
   );
 };
 

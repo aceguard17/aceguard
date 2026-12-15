@@ -120,12 +120,12 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 w-full z-[100] px-8 py-6 flex justify-between items-center bg-gradient-to-b from-black/80 to-transparent backdrop-blur-[2px] font-sans">
+      <nav className="fixed top-0 left-0 w-full z-[100] h-16 md:h-auto px-5 md:px-8 py-0 md:py-6 flex justify-between items-center bg-[#00050D]/95 md:bg-transparent md:bg-gradient-to-b md:from-black/80 md:to-transparent backdrop-blur-md md:backdrop-blur-[2px] border-b border-white/10 md:border-b-0 font-sans">
         <Link to="/" className="flex flex-col shrink-0 group">
           <div className="font-cinzel text-lg md:text-3xl font-black text-gold-gradient tracking-[0.15em] leading-none uppercase">
             ACE GUARD
           </div>
-          <div className="text-white/90 text-[9px] md:text-base tracking-normal mt-0.5 md:mt-1 font-bold whitespace-nowrap group-hover:text-[#D4AF37] transition-colors">
+          <div className="text-white/90 text-[10px] md:text-base tracking-normal mt-0.5 md:mt-1 font-bold whitespace-nowrap group-hover:text-[#D4AF37] transition-colors">
             경호전문업체 경찰청허가 제2088호
           </div>
         </Link>
@@ -135,7 +135,7 @@ const Navbar = () => {
           aria-label="전체 메뉴 열기"
           aria-expanded={isDrawerOpen}
           onClick={() => setIsDrawerOpen(true)}
-          className="w-11 h-11 md:w-12 md:h-12 rounded-full border border-white/20 bg-black/40 backdrop-blur-md text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all flex items-center justify-center cursor-pointer"
+          className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/20 bg-black/40 backdrop-blur-md text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all flex items-center justify-center cursor-pointer"
         >
           <Menu className="w-5 h-5 md:w-6 md:h-6" />
         </button>
