@@ -12,11 +12,13 @@ interface SEOProps {
   noindex?: boolean;
 }
 
+const DEFAULT_OG_IMAGE = 'https://aceguard.kr/og-image.png';
+
 const SEO: React.FC<SEOProps> = ({
   title,
   description,
   keywords,
-  ogImage,
+  ogImage = DEFAULT_OG_IMAGE,
   ogType = 'website',
   canonical,
   jsonLd,
@@ -37,6 +39,11 @@ const SEO: React.FC<SEOProps> = ({
       ? canonical
       : `${siteUrl}${canonical}`
     : undefined;
+  const resolvedOgImage = !ogImage
+    ? DEFAULT_OG_IMAGE
+    : ogImage.startsWith('http')
+      ? ogImage
+      : `https://aceguard.kr${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
 
   const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
@@ -54,13 +61,13 @@ const SEO: React.FC<SEOProps> = ({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={siteDescription} />
       {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
-      {ogImage && <meta property="og:image" content={ogImage} />}
+      <meta property="og:image" content={resolvedOgImage} />
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={siteDescription} />
-      {ogImage && <meta name="twitter:image" content={ogImage} />}
+      <meta name="twitter:image" content={resolvedOgImage} />
 
       {/* JSON-LD Schema */}
       {jsonLdItems.map((schema, index) => (

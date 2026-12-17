@@ -216,10 +216,17 @@ function injectMetaAndContent(
       `<link rel="canonical" href="${escapedCanonical}" data-rh="true" />`
     );
 
-  if (escapedImage) {
+  const effectiveImage = escapedImage || 'https://aceguard.kr/og-image.png';
+  nextHtml = nextHtml.replace(
+    /<meta\s+property="og:image"\s+content="[^"]*"[^>]*\/?>/i,
+    `<meta property="og:image" content="${effectiveImage}" data-rh="true" />`
+  );
+
+  const hasTwitterImage = /<meta\s+name="twitter:image"\s+content="[^"]*"[^>]*\/?>/i.test(nextHtml);
+  if (hasTwitterImage) {
     nextHtml = nextHtml.replace(
-      /<meta\s+property="og:image"\s+content="[^"]*"[^>]*\/?>/i,
-      `<meta property="og:image" content="${escapedImage}" data-rh="true" />`
+      /<meta\s+name="twitter:image"\s+content="[^"]*"[^>]*\/?>/i,
+      `<meta name="twitter:image" content="${effectiveImage}" data-rh="true" />`
     );
   }
 
@@ -227,7 +234,7 @@ function injectMetaAndContent(
     `<meta property="og:url" content="${escapedCanonical}" data-rh="true" />`,
     `<meta name="twitter:title" content="${escapedTitle}" data-rh="true" />`,
     `<meta name="twitter:description" content="${escapedDesc}" data-rh="true" />`,
-    ...(escapedImage ? [`<meta name="twitter:image" content="${escapedImage}" data-rh="true" />`] : []),
+    ...(!hasTwitterImage ? [`<meta name="twitter:image" content="${effectiveImage}" data-rh="true" />`] : []),
     ...meta.jsonLdScripts.map(
       (schema) => `<script type="application/ld+json">${safeJsonLd(schema)}</script>`
     ),
