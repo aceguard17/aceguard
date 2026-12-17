@@ -152,7 +152,7 @@ const PortfolioPage = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="수행실적 제목, 장소, 의뢰처 검색"
-              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#0B0F17] border border-white/10 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-[#D4AF37] transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-none bg-[#0B0E14] border border-white/15 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-[#D4AF37] transition-colors"
             />
           </div>
         </div>
@@ -164,10 +164,10 @@ const PortfolioPage = () => {
               key={cat}
               type="button"
               onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-bold cursor-pointer transition-colors ${
+              className={`px-4 py-2 rounded-none text-xs font-bold cursor-pointer transition-colors ${
                 activeCategory === cat
-                  ? 'bg-[#D4AF37] text-black'
-                  : 'bg-[#0B0F17] text-gray-300 border border-white/10 hover:border-[#D4AF37]/50 hover:text-[#D4AF37]'
+                  ? 'bg-[#D4AF37] text-black border border-[#D4AF37]'
+                  : 'bg-[#0B0E14] text-gray-300 border border-white/15 hover:border-[#D4AF37]/60 hover:text-[#D4AF37]'
               }`}
             >
               {cat === '전체' ? '전체보기' : cat}
@@ -181,25 +181,25 @@ const PortfolioPage = () => {
             {[0, 1, 2].map((idx) => (
               <div
                 key={idx}
-                className="animate-pulse space-y-4 p-4 rounded-2xl bg-[#0B0F17] border border-white/10"
+                className="animate-pulse space-y-4 p-4 rounded-none bg-[#0B0E14] border border-white/15"
               >
                 <div
-                  className="w-full aspect-square bg-[#111622] rounded-xl"
+                  className="w-full aspect-square bg-[#111622] rounded-none"
                   style={{ aspectRatio: '1 / 1' }}
                 />
-                <div className="h-4 bg-[#111622] rounded w-20" />
-                <div className="h-5 bg-[#111622] rounded w-3/4" />
-                <div className="h-4 bg-[#111622] rounded w-1/2" />
+                <div className="h-4 bg-[#111622] rounded-none w-20" />
+                <div className="h-5 bg-[#111622] rounded-none w-3/4" />
+                <div className="h-4 bg-[#111622] rounded-none w-1/2" />
               </div>
             ))}
           </div>
         ) : error ? (
-          <div className="py-20 text-center bg-[#0B0F17] rounded-2xl border border-white/10 px-6">
+          <div className="py-20 text-center bg-[#0B0E14] rounded-none border border-white/15 px-6">
             <p className="text-gray-200 font-medium mb-2">포트폴리오를 불러올 수 없습니다.</p>
             <p className="text-sm text-gray-400">{error}</p>
           </div>
         ) : filteredPortfolio.length === 0 ? (
-          <div className="py-20 text-center bg-[#0B0F17] rounded-2xl border border-white/10 px-6">
+          <div className="py-20 text-center bg-[#0B0E14] rounded-none border border-white/15 px-6">
             <p className="text-gray-400 font-medium">조건에 맞는 수행실적이 없습니다.</p>
           </div>
         ) : (
@@ -217,10 +217,10 @@ const PortfolioPage = () => {
                 >
                   <Link
                     to={`/case/${encodeURIComponent(item.slug)}`}
-                    className="block h-full overflow-hidden rounded-2xl border border-white/10 bg-[#0B0F17] hover:border-[#D4AF37]/50 transition-all duration-300 shadow-xl"
+                    className="block h-full rounded-none overflow-hidden border border-white/15 bg-[#0B0E14] hover:border-[#D4AF37]/60 transition-all duration-300 shadow-xl"
                   >
                     <div
-                      className="relative w-full aspect-square overflow-hidden bg-[#111622]"
+                      className="relative w-full aspect-square rounded-none overflow-hidden bg-[#111622]"
                       style={{ aspectRatio: '1 / 1' }}
                     >
                       <img
@@ -230,9 +230,9 @@ const PortfolioPage = () => {
                         }`}
                         className="w-full h-full object-cover object-center opacity-85 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F17]/90 via-transparent to-black/20" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0E14]/90 via-transparent to-black/20" />
                       <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                        <div className="bg-[#D4AF37] text-black px-6 py-2.5 rounded-full font-bold text-xs tracking-wider uppercase transform translate-y-3 group-hover:translate-y-0 transition-transform shadow-lg">
+                        <div className="bg-[#D4AF37] text-black px-6 py-2.5 rounded-none font-bold text-xs tracking-wider uppercase transform translate-y-3 group-hover:translate-y-0 transition-transform shadow-lg">
                           자세히 보기
                         </div>
                       </div>
@@ -240,7 +240,7 @@ const PortfolioPage = () => {
                     <div className="p-6 space-y-3">
                       {item.category && (
                         <div>
-                          <span className="inline-block px-2.5 py-1 bg-[#111622] border border-[#D4AF37]/30 text-[10px] font-bold text-[#D4AF37] rounded-md uppercase tracking-wider">
+                          <span className="inline-block px-2.5 py-1 bg-white/[0.03] border border-[#D4AF37]/30 text-[10px] font-bold text-[#D4AF37] rounded-none uppercase tracking-wider">
                             {item.category}
                           </span>
                         </div>

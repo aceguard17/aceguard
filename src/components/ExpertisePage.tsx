@@ -233,10 +233,10 @@ const ExpertisePage = ({ section = 'overview' }: { section?: ExpertiseSectionKey
             <Link
               key={tab.path}
               to={tab.path}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-colors ${
+              className={`px-4 py-2 rounded-none text-xs font-bold transition-colors ${
                 tab.key === section
-                  ? 'bg-gold text-black'
-                  : 'bg-neutral-950 text-gray-300 border border-white/10 hover:border-gold/50 hover:text-gold'
+                  ? 'bg-gold text-black border border-gold'
+                  : 'bg-[#0B0E14] text-gray-300 border border-white/15 hover:border-gold/60 hover:text-gold'
               }`}
             >
               {tab.label}
@@ -266,12 +266,12 @@ const ExpertisePage = ({ section = 'overview' }: { section?: ExpertiseSectionKey
                 {KEY_LEADERS.map((leader) => (
                   <div
                     key={leader.name}
-                    className="p-7 rounded-3xl bg-black border border-white/10 hover:border-gold/50 transition-all flex flex-col justify-between space-y-6"
+                    className="p-7 rounded-none bg-[#0B0E14] border border-white/15 hover:border-gold/60 transition-all flex flex-col justify-between space-y-6"
                   >
                     <div className="space-y-4">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
-                          <div className="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                          <div className="w-11 h-11 rounded-none bg-gold/15 border border-gold/30 text-gold flex items-center justify-center shrink-0">
                             <UserCheck className="w-5 h-5" />
                           </div>
                           <div>
@@ -279,7 +279,7 @@ const ExpertisePage = ({ section = 'overview' }: { section?: ExpertiseSectionKey
                             <p className="text-xs text-gray-400">{leader.role}</p>
                           </div>
                         </div>
-                        <span className="px-2.5 py-1 rounded-full bg-gold/15 text-gold text-[11px] font-bold shrink-0">
+                        <span className="px-2.5 py-1 rounded-none border border-gold/30 bg-gold/15 text-gold text-[11px] font-bold shrink-0">
                           {leader.career}
                         </span>
                       </div>
@@ -300,7 +300,7 @@ const ExpertisePage = ({ section = 'overview' }: { section?: ExpertiseSectionKey
 
                     {/* 추후 개인 자격증 스캔본 모자이크 이미지 삽입 영역 */}
                     {leader.scanMosaicUrl ? (
-                      <div className="aspect-[16/9] rounded-xl overflow-hidden border border-white/10 bg-neutral-950">
+                      <div className="aspect-[16/9] rounded-none overflow-hidden border border-white/15 bg-black">
                         <img
                           src={leader.scanMosaicUrl}
                           alt={`에이스가드 ${leader.name} 보유 경호 자격증 스캔본`}
@@ -308,7 +308,7 @@ const ExpertisePage = ({ section = 'overview' }: { section?: ExpertiseSectionKey
                         />
                       </div>
                     ) : (
-                      <div className="p-3.5 rounded-xl border border-dashed border-white/15 bg-neutral-950/70 flex items-center justify-between text-[11px] text-gray-500">
+                      <div className="p-3.5 rounded-none border border-dashed border-white/20 bg-white/[0.03] flex items-center justify-between text-[11px] text-gray-500">
                         <span className="inline-flex items-center gap-1.5">
                           <FileCheck2 className="w-4 h-4 text-gold/70" />
                           보유 자격증 스캔본(모자이크 처리)
@@ -340,7 +340,7 @@ const ExpertisePage = ({ section = 'overview' }: { section?: ExpertiseSectionKey
               {TRAINING_PILLARS.map((pillar) => (
                 <div
                   key={pillar.step}
-                  className="p-8 rounded-3xl bg-neutral-950 border border-white/10 hover:border-gold/40 transition-colors space-y-5"
+                  className="p-8 rounded-none bg-[#0B0E14] border border-white/15 hover:border-gold/50 transition-colors space-y-5"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-cinzel text-3xl font-black text-gold">{pillar.step}</span>
@@ -349,7 +349,7 @@ const ExpertisePage = ({ section = 'overview' }: { section?: ExpertiseSectionKey
                     </span>
                   </div>
                   <h3 className="text-xl font-bold text-white">{pillar.title}</h3>
-                  <ul className="space-y-3 pt-2 border-t border-white/10">
+                  <ul className="space-y-3 pt-4 border-t border-white/10">
                     {pillar.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-2.5 text-sm text-gray-300">
                         <ShieldCheck className="w-4 h-4 text-gold shrink-0 mt-0.5" />
@@ -382,22 +382,24 @@ const ExpertisePage = ({ section = 'overview' }: { section?: ExpertiseSectionKey
               {PREVENTION_SIX_PRINCIPLES.map((item) => (
                 <div
                   key={item.no}
-                  className="p-7 rounded-2xl bg-black border border-white/10 hover:border-gold/40 transition-colors space-y-4"
+                  className="p-7 rounded-none bg-white/[0.03] border border-white/15 hover:border-gold/50 transition-colors flex flex-col gap-4"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-cinzel text-2xl font-black text-gold">{item.no}</span>
-                    <div className="w-10 h-10 rounded-xl bg-gold/10 text-gold flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-none bg-gold/10 border border-gold/25 text-gold flex items-center justify-center">
                       <item.icon className="w-5 h-5" />
                     </div>
                   </div>
                   <h3 className="text-lg font-bold text-white">{item.title}</h3>
-                  <p className="text-sm text-gray-400 leading-relaxed">{item.desc}</p>
+                  <p className="text-sm text-gray-400 leading-relaxed pt-3 mt-auto border-t border-white/10">
+                    {item.desc}
+                  </p>
                 </div>
               ))}
             </div>
 
             {/* 지휘관 책임 통제제 블록 */}
-            <div className="p-8 md:p-10 rounded-3xl bg-neutral-950 border border-gold/30 space-y-6">
+            <div className="p-8 md:p-10 rounded-none bg-[#0B0E14] border border-gold/35 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="space-y-1">
                   <span className="text-xs font-bold text-gold uppercase tracking-widest">
@@ -407,19 +409,19 @@ const ExpertisePage = ({ section = 'overview' }: { section?: ExpertiseSectionKey
                 </div>
                 <Award className="w-8 h-8 text-gold" />
               </div>
-              <p className="text-sm md:text-base text-gray-300 leading-relaxed">
+              <p className="text-sm md:text-base text-gray-300 leading-relaxed pt-4 border-t border-white/10">
                 에이스가드는 현장 규모와 무관하게 모든 투입 건에 <strong className="text-white">현장 총괄 지휘관(임원·선임 팀장)</strong>을 지정합니다. 사전 답사부터 인력 배치, 실시간 무전 지휘, 유관기관 공조, 종료 결과 보고까지 지휘관이 단일 책임 하에 전 과정을 통제하여 지휘 공백을 원천 차단합니다.
               </p>
               <div className="grid sm:grid-cols-3 gap-4 pt-2 text-xs">
-                <div className="p-4 rounded-xl bg-black border border-white/10">
+                <div className="p-4 rounded-none bg-white/[0.03] border border-white/15">
                   <span className="text-gold font-bold block mb-1">1단계 · 총괄 지휘관</span>
                   <span className="text-gray-400">현장 계획 승인 및 대외 기관·클라이언트 직통 조율</span>
                 </div>
-                <div className="p-4 rounded-xl bg-black border border-white/10">
+                <div className="p-4 rounded-none bg-white/[0.03] border border-white/15">
                   <span className="text-gold font-bold block mb-1">2단계 · 구역별 팀장</span>
                   <span className="text-gray-400">VIP·출입구·무대·외곽 구역별 실시간 무전 통제</span>
                 </div>
-                <div className="p-4 rounded-xl bg-black border border-white/10">
+                <div className="p-4 rounded-none bg-white/[0.03] border border-white/15">
                   <span className="text-gold font-bold block mb-1">3단계 · 정예 요원</span>
                   <span className="text-gray-400">지침 준수 및 돌발 상황 즉각 보고·초동 차단</span>
                 </div>

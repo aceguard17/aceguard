@@ -352,7 +352,7 @@ function renderInlineNodes(
         nodes.push(
           <code
             key={`${keyPrefix}-code-${keyIdx++}`}
-            className="rounded-md bg-[#111622] border border-white/15 px-1.5 py-0.5 text-[0.875em] font-mono text-[#F4E1A1]"
+            className="rounded-none bg-[#0B0E14] border border-white/15 px-1.5 py-0.5 text-[0.875em] font-mono text-[#F4E1A1]"
           >
             {decodeEntities ? decodeHtmlEntities(trimmedCode) : trimmedCode}
           </code>
@@ -375,7 +375,7 @@ function renderInlineNodes(
               src={url}
               alt={resolveKoreanImageAlt(imgMatch[1], fallbackAlt)}
               loading="lazy"
-              className="my-4 w-full h-auto block rounded-2xl border border-white/10 shadow-xl bg-[#0B0F17]"
+              className="my-4 w-full h-auto block rounded-none border border-white/15 shadow-xl bg-[#0B0E14]"
             />
           );
           i += imgMatch[0].length;
@@ -435,7 +435,7 @@ function renderInlineNodes(
               nodes.push(
                 <code
                   key={nodeKey}
-                  className="rounded-md bg-[#111622] border border-white/15 px-1.5 py-0.5 text-[0.875em] font-mono text-[#F4E1A1]"
+                  className="rounded-none bg-[#0B0E14] border border-white/15 px-1.5 py-0.5 text-[0.875em] font-mono text-[#F4E1A1]"
                 >
                   {decodeHtmlEntities(inner)}
                 </code>
@@ -486,7 +486,7 @@ function renderInlineNodes(
               );
             } else if (tagName === 'mark') {
               nodes.push(
-                <mark key={nodeKey} className="rounded bg-[#D4AF37]/25 px-1 text-[#F4E1A1]">
+                <mark key={nodeKey} className="rounded-none bg-[#D4AF37]/25 px-1 text-[#F4E1A1]">
                   {renderInlineNodes(inner, nodeKey, true, inheritColor)}
                 </mark>
               );
@@ -1392,7 +1392,7 @@ function renderBlock(
       return (
         <blockquote
           key={keyPrefix}
-          className="my-6 border-l-4 border-[#D4AF37] bg-[#0B0F17] px-5 py-4 rounded-r-xl text-[#E5E7EB] leading-[1.8] space-y-2.5"
+          className="my-6 border border-white/15 border-l-4 border-l-[#D4AF37] bg-[#0B0E14] px-5 py-4 rounded-none text-[#E5E7EB] leading-[1.8] space-y-2.5"
         >
           {block.blocks.map((inner, idx) =>
             renderBlock(inner, `${keyPrefix}-q-${idx}`, true, fallbackAlt)
@@ -1404,7 +1404,7 @@ function renderBlock(
       return (
         <figure
           key={keyPrefix}
-          className="my-8 rounded-2xl overflow-hidden bg-[#0B0F17] border border-white/10 shadow-2xl"
+          className="my-8 rounded-none overflow-hidden bg-[#0B0E14] border border-white/15 shadow-2xl"
         >
           <img
             src={block.url}
@@ -1423,7 +1423,7 @@ function renderBlock(
       return (
         <pre
           key={keyPrefix}
-          className="my-6 w-full overflow-x-auto rounded-2xl border border-white/10 bg-[#0B0F17] p-4 text-sm leading-relaxed text-[#E5E7EB] font-mono"
+          className="my-6 w-full overflow-x-auto rounded-none border border-white/15 bg-[#0B0E14] p-4 text-sm leading-relaxed text-[#E5E7EB] font-mono"
         >
           <code>{block.code}</code>
         </pre>
@@ -1433,7 +1433,7 @@ function renderBlock(
       return (
         <div
           key={keyPrefix}
-          className="my-6 w-full overflow-x-auto rounded-2xl border border-white/10 bg-[#0B0F17] shadow-xl"
+          className="my-6 w-full overflow-x-auto rounded-none border border-white/15 bg-[#0B0E14] shadow-xl"
         >
           <table className="w-full min-w-full border-collapse text-left text-[15px] leading-relaxed text-[#E5E7EB]">
             {block.caption && (

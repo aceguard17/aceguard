@@ -127,10 +127,10 @@ const FaqPage = () => {
                 setActiveCategory(cat);
                 setOpenIndex(0);
               }}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+              className={`px-4 py-2 rounded-none text-xs font-bold transition-colors cursor-pointer ${
                 activeCategory === cat
-                  ? 'bg-gold text-black'
-                  : 'bg-black text-gray-300 border border-white/10 hover:border-gold/50 hover:text-gold'
+                  ? 'bg-gold text-black border border-gold'
+                  : 'bg-[#0B0E14] text-gray-300 border border-white/15 hover:border-gold/60 hover:text-gold'
               }`}
             >
               {cat}
@@ -145,10 +145,10 @@ const FaqPage = () => {
             return (
               <div
                 key={item.question}
-                className={`rounded-2xl border transition-colors ${
+                className={`rounded-none border transition-colors ${
                   isOpen
-                    ? 'bg-neutral-950 border-gold/40'
-                    : 'bg-black border-white/10 hover:border-white/25'
+                    ? 'bg-white/[0.03] border-gold/45'
+                    : 'bg-[#0B0E14] border-white/15 hover:border-white/30'
                 }`}
               >
                 <button
@@ -180,7 +180,7 @@ const FaqPage = () => {
         </div>
 
         {/* Direct Help Box */}
-        <div className="p-8 rounded-3xl bg-black border border-gold/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="p-8 rounded-none bg-[#0B0E14] border border-gold/35 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 text-gold text-xs font-bold">
               <HelpCircle className="w-4 h-4" />
@@ -193,7 +193,7 @@ const FaqPage = () => {
           </div>
           <a
             href="tel:010-2276-0258"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold text-black text-xs font-bold hover:bg-gold-light transition-colors shrink-0 self-start md:self-auto"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-gold text-black text-xs font-bold hover:bg-gold-light transition-colors shrink-0 self-start md:self-auto"
           >
             <Phone className="w-4 h-4" />
             <span>전화 상담하기</span>

@@ -77,13 +77,13 @@ const ColumnDetailPage = () => {
       <div className="min-h-screen bg-[#00050D] font-sans text-white">
         <Navbar />
         <main className="max-w-4xl mx-auto px-6 pt-32 pb-24 animate-pulse space-y-6">
-          <div className="h-5 bg-[#111622] rounded w-24" />
-          <div className="h-12 bg-[#111622] rounded w-3/4" />
-          <div className="aspect-[16/9] bg-[#0B0F17] border border-white/10 rounded-2xl" />
+          <div className="h-5 bg-[#111622] rounded-none w-24" />
+          <div className="h-12 bg-[#111622] rounded-none w-3/4" />
+          <div className="aspect-[16/9] bg-[#0B0E14] border border-white/15 rounded-none" />
           <div className="space-y-3">
-            <div className="h-4 bg-[#111622] rounded w-full" />
-            <div className="h-4 bg-[#111622] rounded w-5/6" />
-            <div className="h-4 bg-[#111622] rounded w-4/5" />
+            <div className="h-4 bg-[#111622] rounded-none w-full" />
+            <div className="h-4 bg-[#111622] rounded-none w-5/6" />
+            <div className="h-4 bg-[#111622] rounded-none w-4/5" />
           </div>
         </main>
         <Footer />
@@ -101,7 +101,7 @@ const ColumnDetailPage = () => {
             <p className="text-sm text-gray-400">{error}</p>
             <Link
               to="/guide"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#D4AF37] text-black rounded-full text-sm font-bold hover:brightness-110 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#D4AF37] text-black rounded-none text-sm font-bold hover:brightness-110 transition-all"
             >
               <ArrowLeft className="w-4 h-4" />
               가이드 목록으로 돌아가기
@@ -190,7 +190,7 @@ const ColumnDetailPage = () => {
 
           <header className="space-y-6 mb-12">
             <div>
-              <span className="px-3 py-1 bg-[#111622] border border-[#D4AF37]/30 text-[11px] font-bold text-[#D4AF37] rounded-md uppercase tracking-wider">
+              <span className="px-3 py-1 bg-white/[0.03] border border-[#D4AF37]/30 text-[11px] font-bold text-[#D4AF37] rounded-none uppercase tracking-wider">
                 {column.category}
               </span>
             </div>
@@ -214,7 +214,7 @@ const ColumnDetailPage = () => {
           </header>
 
           {column.image_url && (
-            <figure className="rounded-2xl overflow-hidden shadow-2xl bg-[#0B0F17] border border-white/10 mb-14">
+            <figure className="rounded-none overflow-hidden shadow-2xl bg-[#0B0E14] border border-white/15 mb-14">
               <img
                 src={column.image_url}
                 alt={`에이스가드 ${column.category ? `${column.category} ` : ''}경호·보안 가이드 - ${
@@ -253,10 +253,10 @@ const ColumnDetailPage = () => {
                   <Accordion.Item
                     key={idx}
                     value={`faq-${idx}`}
-                    className="border border-white/10 rounded-2xl overflow-hidden bg-[#0B0F17] data-[state=open]:border-[#D4AF37]/40 transition-colors"
+                    className="border border-white/15 rounded-none overflow-hidden bg-[#0B0E14] data-[state=open]:border-[#D4AF37]/45 transition-colors"
                   >
                     <Accordion.Header>
-                      <Accordion.Trigger className="w-full px-6 py-5 flex items-center justify-between text-left font-bold text-white hover:bg-[#111622] transition-colors group cursor-pointer">
+                      <Accordion.Trigger className="w-full px-6 py-5 flex items-center justify-between text-left font-bold text-white hover:bg-white/[0.03] transition-colors group cursor-pointer">
                         <span className="pr-4">
                           <span className="text-[#D4AF37] mr-1.5">Q.</span>
                           {faq.question}
@@ -277,7 +277,7 @@ const ColumnDetailPage = () => {
             <button
               type="button"
               onClick={() => navigate('/guide')}
-              className="px-7 py-3 bg-[#111622] border border-white/15 text-white rounded-xl font-bold hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all flex items-center gap-2 text-sm cursor-pointer"
+              className="px-7 py-3 bg-white/[0.03] border border-white/20 text-white rounded-none font-bold hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all flex items-center gap-2 text-sm cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               목록으로
@@ -286,7 +286,7 @@ const ColumnDetailPage = () => {
               <button
                 type="button"
                 onClick={handleShare}
-                className="px-5 py-3 bg-[#0B0F17] border border-white/15 rounded-xl hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all flex items-center gap-2 text-sm font-medium text-gray-300 cursor-pointer"
+                className="px-5 py-3 bg-[#0B0E14] border border-white/20 rounded-none hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all flex items-center gap-2 text-sm font-medium text-gray-300 cursor-pointer"
                 aria-label="Share"
               >
                 <Share2 className="w-4 h-4" />
@@ -294,7 +294,7 @@ const ColumnDetailPage = () => {
               </button>
               <Link
                 to="/about"
-                className="px-7 py-3 bg-[#D4AF37] text-black rounded-xl font-bold hover:brightness-110 transition-all text-center text-sm"
+                className="px-7 py-3 bg-[#D4AF37] text-black rounded-none font-bold hover:brightness-110 transition-all text-center text-sm"
               >
                 에이스가드 소개 보기
               </Link>

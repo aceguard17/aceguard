@@ -372,10 +372,10 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
               <Link
                 key={tab.path}
                 to={tab.path}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-colors ${
+                className={`px-4 py-2 rounded-none text-xs font-bold transition-colors ${
                   active
-                    ? 'bg-gold text-black'
-                    : 'bg-neutral-950 text-gray-300 border border-white/10 hover:border-gold/50 hover:text-gold'
+                    ? 'bg-gold text-black border border-gold'
+                    : 'bg-[#0B0E14] text-gray-300 border border-white/15 hover:border-gold/60 hover:text-gold'
                 }`}
               >
                 {tab.label}
@@ -391,18 +391,20 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
           {CORE_TRUST_FACTS.map((fact) => (
             <div
               key={fact.value}
-              className="p-6 rounded-2xl bg-black/70 border border-white/10 hover:border-gold/50 transition-colors"
+              className="p-6 rounded-none bg-[#0B0E14] border border-white/15 hover:border-gold/60 transition-colors flex flex-col"
             >
               <div className="flex items-center justify-between mb-4">
                 <span className="text-[10px] font-bold tracking-widest uppercase text-gold">
                   {fact.label}
                 </span>
-                <div className="w-9 h-9 rounded-xl bg-gold/10 text-gold flex items-center justify-center">
+                <div className="w-9 h-9 rounded-none bg-gold/10 border border-gold/25 text-gold flex items-center justify-center">
                   <fact.icon className="w-5 h-5" />
                 </div>
               </div>
-              <h2 className="text-lg font-bold text-white mb-1.5">{fact.value}</h2>
-              <p className="text-xs text-gray-400 leading-relaxed">{fact.description}</p>
+              <h2 className="text-lg font-bold text-white mb-3">{fact.value}</h2>
+              <p className="text-xs text-gray-400 leading-relaxed pt-3 mt-auto border-t border-white/10">
+                {fact.description}
+              </p>
             </div>
           ))}
         </div>
@@ -430,7 +432,7 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl"
+              className="rounded-none overflow-hidden border border-white/15 shadow-2xl"
             >
               <img
                 src={`${R2_BASE}/05-01-에이스가드-KICCOF-행사-VIP경호.jpg`}
@@ -442,11 +444,11 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
 
           <div className="lg:col-span-6 space-y-6">
             <div className="grid sm:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 rounded-xl bg-neutral-950 border border-white/10">
+              <div className="p-4 rounded-none bg-white/[0.03] border border-white/15">
                 <span className="text-gray-500 block mb-1">법인 설립일</span>
                 <span className="text-white font-bold text-sm">2017년 1월 19일</span>
               </div>
-              <div className="p-4 rounded-xl bg-neutral-950 border border-white/10">
+              <div className="p-4 rounded-none bg-white/[0.03] border border-white/15">
                 <span className="text-gray-500 block mb-1">공식 인허가 · 보증</span>
                 <span className="text-gold font-bold text-sm">
                   경찰청 허가 제 2088호 · 영업배상책임공제
@@ -458,7 +460,7 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
               {COMPANY_DIVISIONS.map((div) => (
                 <div
                   key={div.name}
-                  className="p-6 rounded-2xl bg-neutral-950 border border-white/10 hover:border-gold/40 transition-colors space-y-2"
+                  className="p-6 rounded-none bg-[#0B0E14] border border-white/15 hover:border-gold/50 transition-colors space-y-3"
                 >
                   <div className="flex items-center justify-between">
                     <h3 className="text-lg font-bold text-white">{div.name}</h3>
@@ -466,7 +468,9 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
                       {div.eng}
                     </span>
                   </div>
-                  <p className="text-sm text-gray-400 leading-relaxed">{div.desc}</p>
+                  <p className="text-sm text-gray-400 leading-relaxed pt-3 border-t border-white/10">
+                    {div.desc}
+                  </p>
                 </div>
               ))}
             </div>
@@ -490,9 +494,9 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
           </div>
 
           <div className="grid lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-4 p-8 rounded-3xl bg-black border border-gold/30 space-y-5">
+            <div className="lg:col-span-4 p-8 rounded-none bg-[#0B0E14] border border-gold/35 space-y-5">
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-gold/15 border border-gold/40 text-gold flex items-center justify-center shrink-0">
+                <div className="w-14 h-14 rounded-none bg-gold/15 border border-gold/40 text-gold flex items-center justify-center shrink-0">
                   <UserCheck className="w-7 h-7" />
                 </div>
                 <div>
@@ -518,8 +522,8 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
               </ul>
             </div>
 
-            <div className="lg:col-span-8 p-8 md:p-10 rounded-3xl bg-black border border-white/10 space-y-5">
-              <blockquote className="p-5 rounded-2xl bg-neutral-950 border-l-2 border-gold text-sm md:text-base text-gold-light italic leading-relaxed">
+            <div className="lg:col-span-8 p-8 md:p-10 rounded-none bg-white/[0.03] border border-white/15 space-y-5">
+              <blockquote className="p-5 rounded-none bg-[#0B0E14] border border-white/10 border-l-2 border-l-gold text-sm md:text-base text-gold-light italic leading-relaxed">
                 &ldquo;최고의 경호는 사건이 발생하지 않도록 만드는 것입니다.&rdquo;
               </blockquote>
               <div className="space-y-4 text-sm md:text-base text-gray-300 leading-relaxed">
@@ -543,15 +547,15 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
       >
         <div className="max-w-7xl mx-auto space-y-14">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 p-8 rounded-3xl bg-neutral-950 border border-gold/30 text-center space-y-4">
-              <div className="w-16 h-16 mx-auto rounded-2xl bg-gold/15 border border-gold/40 text-gold flex items-center justify-center">
+            <div className="lg:col-span-5 p-8 rounded-none bg-[#0B0E14] border border-gold/35 text-center space-y-4">
+              <div className="w-16 h-16 mx-auto rounded-none bg-gold/15 border border-gold/40 text-gold flex items-center justify-center">
                 <Shield className="w-8 h-8" />
               </div>
               <span className="font-cinzel text-xs tracking-[0.25em] text-gold uppercase block">
                 GUARDIANS OF YOUR SECURITY
               </span>
               <h3 className="text-2xl font-bold text-white">용(龍)과 방패의 상징</h3>
-              <p className="text-sm text-gray-400 leading-relaxed">
+              <p className="text-sm text-gray-400 leading-relaxed pt-4 border-t border-white/10">
                 동양의 수호와 권위를 상징하는 <strong className="text-white">용(龍)</strong>의 기민한 통찰력과, 어떠한 위협도 막아내는 견고한 <strong className="text-white">방패(Shield)</strong>를 결합한 에이스가드 엠블럼은 고객의 생명·재산·명예를 지키는 수호자(&ldquo;Guardians of Your Security&rdquo;)로서의 사명을 의미합니다.
               </p>
             </div>
@@ -571,9 +575,9 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
                 {PHILOSOPHY_PRINCIPLES.map((item) => (
                   <div
                     key={item.code}
-                    className="p-6 rounded-2xl bg-neutral-950 border border-white/10 flex items-start gap-5 hover:border-gold/40 transition-colors"
+                    className="p-6 rounded-none bg-white/[0.03] border border-white/15 flex items-start gap-5 hover:border-gold/50 transition-colors"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                    <div className="w-11 h-11 rounded-none bg-gold/15 border border-gold/25 text-gold flex items-center justify-center shrink-0">
                       <item.icon className="w-5 h-5" />
                     </div>
                     <div className="space-y-1.5">
@@ -613,7 +617,7 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
             {CERTIFICATIONS_AND_LICENSES.map((cert) => (
               <div
                 key={cert.title}
-                className="p-6 rounded-3xl bg-black border border-white/10 hover:border-gold/50 transition-all flex flex-col justify-between space-y-6"
+                className="p-6 rounded-none bg-[#0B0E14] border border-white/15 hover:border-gold/60 transition-all flex flex-col justify-between space-y-6"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -624,7 +628,7 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
                   </div>
 
                   {cert.imageUrl ? (
-                    <div className="aspect-[4/3] rounded-xl overflow-hidden border border-white/10 bg-neutral-950">
+                    <div className="aspect-[4/3] rounded-none overflow-hidden border border-white/15 bg-black">
                       <img
                         src={cert.imageUrl}
                         alt={`에이스가드 ${cert.title} (${cert.referenceNo}) 공식 인증 스캔본`}
@@ -632,7 +636,7 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
                       />
                     </div>
                   ) : (
-                    <div className="aspect-[4/3] rounded-xl border border-dashed border-white/15 bg-neutral-950/70 flex flex-col items-center justify-center text-center p-4">
+                    <div className="aspect-[4/3] rounded-none border border-dashed border-white/20 bg-white/[0.03] flex flex-col items-center justify-center text-center p-4">
                       <Award className="w-8 h-8 text-gold/80 mb-2" />
                       <span className="text-xs font-bold text-white">{cert.referenceNo}</span>
                       <span className="text-[11px] text-gold mt-1">{cert.dateLabel}</span>
@@ -678,20 +682,20 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
             </div>
             <Link
               to="/case"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gold/50 text-gold text-xs font-bold hover:bg-gold hover:text-black transition-colors self-start md:self-auto"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-none border border-gold/50 text-gold text-xs font-bold hover:bg-gold hover:text-black transition-colors self-start md:self-auto"
             >
               수행실적 아카이브 보기
             </Link>
           </div>
 
-          <div className="divide-y divide-white/10 rounded-3xl border border-white/10 bg-neutral-950 overflow-hidden">
+          <div className="divide-y divide-white/10 rounded-none border border-white/15 bg-[#0B0E14] overflow-hidden">
             {MEDIA_AND_MOU_ITEMS.map((item) => (
               <div
                 key={item.title}
-                className="p-6 md:p-8 flex flex-col gap-3 hover:bg-black/60 transition-colors"
+                className="p-6 md:p-8 flex flex-col gap-3 hover:bg-white/[0.03] transition-colors"
               >
                 <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-gold/15 text-gold font-bold">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-none border border-gold/30 bg-gold/15 text-gold font-bold">
                     {item.category === '언론보도' ? (
                       <Newspaper className="w-3.5 h-3.5" />
                     ) : item.category === '업무협약(MOU)' ? (
@@ -735,12 +739,12 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
             {COMPANY_HISTORY.map((group) => (
               <div
                 key={group.year}
-                className="relative p-6 md:p-8 rounded-2xl bg-black border border-white/10 hover:border-gold/40 transition-colors"
+                className="relative p-6 md:p-8 rounded-none bg-[#0B0E14] border border-white/15 hover:border-gold/50 transition-colors"
               >
-                <span className="absolute -left-[31px] top-8 w-3 h-3 rounded-full bg-gold ring-4 ring-neutral-950" />
-                <div className="flex flex-wrap items-center gap-3 mb-4">
+                <span className="absolute -left-[31px] top-8 w-3 h-3 rounded-none bg-gold ring-4 ring-neutral-950" />
+                <div className="flex flex-wrap items-center gap-3 mb-4 pb-3 border-b border-white/10">
                   <span className="font-cinzel text-2xl font-black text-gold">{group.year}</span>
-                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-gold/10 text-gold-light">
+                  <span className="text-xs font-bold px-3 py-1 rounded-none border border-gold/25 bg-gold/10 text-gold-light">
                     {group.highlight}
                   </span>
                 </div>

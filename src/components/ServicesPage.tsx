@@ -359,10 +359,10 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
             <Link
               key={tab.path}
               to={tab.path}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-colors ${
+              className={`px-4 py-2 rounded-none text-xs font-bold transition-colors ${
                 tab.key === section
-                  ? 'bg-gold text-black'
-                  : 'bg-neutral-950 text-gray-300 border border-white/10 hover:border-gold/50 hover:text-gold'
+                  ? 'bg-gold text-black border border-gold'
+                  : 'bg-[#0B0E14] text-gray-300 border border-white/15 hover:border-gold/60 hover:text-gold'
               }`}
             >
               {tab.label}
@@ -377,7 +377,7 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
           <div className="space-y-16">
             {/* 1. 서비스 개요 */}
             <section className="grid lg:grid-cols-12 gap-12 items-center">
-              <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+              <div className="lg:col-span-6 rounded-none overflow-hidden border border-white/15 shadow-2xl">
                 <img
                   src={fourStageDetail.image}
                   alt={`에이스가드 ${fourStageDetail.title} - ${fourStageDetail.subtitle}`}
@@ -385,26 +385,26 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
                 />
               </div>
               <div className="lg:col-span-6 space-y-5">
-                <span className="inline-block px-3 py-1 rounded-full bg-gold/15 text-gold text-[11px] font-bold tracking-wider uppercase">
+                <span className="inline-block px-3 py-1 rounded-none border border-gold/30 bg-gold/15 text-gold text-[11px] font-bold tracking-wider uppercase">
                   01 · 서비스 개요
                 </span>
                 <h2 className="text-3xl md:text-4xl font-bold text-white">
                   {fourStageDetail.title}
                 </h2>
                 <p className="text-gold-light text-sm font-medium">{fourStageDetail.subtitle}</p>
-                <p className="text-gray-300 leading-relaxed text-sm md:text-base">
+                <p className="text-gray-300 leading-relaxed text-sm md:text-base pt-3 border-t border-white/10">
                   {fourStageDetail.overview}
                 </p>
                 <div className="pt-2 flex flex-wrap gap-3">
                   <Link
                     to="/services/pricing"
-                    className="px-6 py-3 rounded-full bg-gold text-black text-xs font-bold hover:bg-gold-light transition-colors"
+                    className="px-6 py-3 rounded-none bg-gold text-black text-xs font-bold hover:bg-gold-light transition-colors"
                   >
                     가격·견적 기준 보기
                   </Link>
                   <Link
                     to="/services/process"
-                    className="px-6 py-3 rounded-full border border-white/20 text-white text-xs font-bold hover:border-gold hover:text-gold transition-colors"
+                    className="px-6 py-3 rounded-none border border-white/20 text-white text-xs font-bold hover:border-gold hover:text-gold transition-colors"
                   >
                     6단계 진행 절차
                   </Link>
@@ -414,7 +414,7 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
 
             {/* 2. 추천 대상 / 3. 주요 업무 범위 / 4. 에이스가드 강점 */}
             <section className="grid lg:grid-cols-3 gap-6">
-              <div className="p-8 rounded-3xl bg-black border border-white/10 space-y-5">
+              <div className="p-8 rounded-none bg-[#0B0E14] border border-white/15 space-y-5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-gold tracking-wider uppercase">
                     02 · 추천 대상
@@ -422,7 +422,7 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
                   <Target className="w-5 h-5 text-gold" />
                 </div>
                 <h3 className="text-xl font-bold text-white">이런 분들께 권장합니다</h3>
-                <ul className="space-y-3">
+                <ul className="space-y-3 pt-4 border-t border-white/10">
                   {fourStageDetail.targets.map((target) => (
                     <li key={target} className="flex items-start gap-2.5 text-sm text-gray-300">
                       <Users className="w-4 h-4 text-gold shrink-0 mt-0.5" />
@@ -432,7 +432,7 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
                 </ul>
               </div>
 
-              <div className="p-8 rounded-3xl bg-black border border-white/10 space-y-5">
+              <div className="p-8 rounded-none bg-[#0B0E14] border border-white/15 space-y-5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-gold tracking-wider uppercase">
                     03 · 주요 업무 범위
@@ -440,7 +440,7 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
                   <ShieldCheck className="w-5 h-5 text-gold" />
                 </div>
                 <h3 className="text-xl font-bold text-white">핵심 수행 내용</h3>
-                <ul className="space-y-3">
+                <ul className="space-y-3 pt-4 border-t border-white/10">
                   {fourStageDetail.scopes.map((scope) => (
                     <li key={scope} className="flex items-start gap-2.5 text-sm text-gray-300">
                       <CheckCircle2 className="w-4 h-4 text-gold shrink-0 mt-0.5" />
@@ -450,7 +450,7 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
                 </ul>
               </div>
 
-              <div className="p-8 rounded-3xl bg-neutral-950 border border-gold/30 space-y-5">
+              <div className="p-8 rounded-none bg-white/[0.03] border border-gold/35 space-y-5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-gold tracking-wider uppercase">
                     04 · 에이스가드 강점
@@ -458,7 +458,7 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
                   <Sparkles className="w-5 h-5 text-gold" />
                 </div>
                 <h3 className="text-xl font-bold text-white">차별화된 보안 경쟁력</h3>
-                <ul className="space-y-3">
+                <ul className="space-y-3 pt-4 border-t border-white/10">
                   {fourStageDetail.strengths.map((strength) => (
                     <li key={strength} className="flex items-start gap-2.5 text-sm text-gray-200">
                       <BadgeCheck className="w-4 h-4 text-gold shrink-0 mt-0.5" />
@@ -482,9 +482,9 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
                   <Link
                     key={service.key}
                     to={service.key === 'overview' ? '/services' : `/services/${service.key}`}
-                    className="group rounded-2xl overflow-hidden bg-black border border-white/10 hover:border-gold/50 transition-all flex flex-col"
+                    className="group rounded-none overflow-hidden bg-[#0B0E14] border border-white/15 hover:border-gold/60 transition-all flex flex-col"
                   >
-                    <div className="aspect-video overflow-hidden bg-neutral-900">
+                    <div className="aspect-video rounded-none overflow-hidden bg-neutral-900">
                       <img
                         src={service.image}
                         alt={`에이스가드 ${service.title} 경호 서비스 현장`}
@@ -503,7 +503,9 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
                           {service.subtitle}
                         </p>
                       </div>
-                      <span className="text-xs font-bold text-gold">자세히 보기 →</span>
+                      <span className="text-xs font-bold text-gold pt-3 border-t border-white/10">
+                        자세히 보기 →
+                      </span>
                     </div>
                   </Link>
                 ))}
@@ -529,14 +531,16 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
               {SIX_STEP_PROCESS.map((item) => (
                 <div
                   key={item.step}
-                  className="p-7 rounded-2xl bg-black border border-white/10 hover:border-gold/40 transition-colors space-y-4"
+                  className="p-7 rounded-none bg-[#0B0E14] border border-white/15 hover:border-gold/50 transition-colors flex flex-col gap-4"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-cinzel text-3xl font-black text-gold">{item.step}</span>
                     <span className="text-[11px] font-bold text-gray-500 uppercase">STEP {item.step}</span>
                   </div>
                   <h3 className="text-xl font-bold text-white">{item.title}</h3>
-                  <p className="text-sm text-gray-400 leading-relaxed">{item.desc}</p>
+                  <p className="text-sm text-gray-400 leading-relaxed pt-3 mt-auto border-t border-white/10">
+                    {item.desc}
+                  </p>
                 </div>
               ))}
             </div>
@@ -560,10 +564,10 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
               {PRICING_BASE_RATES.map((rate) => (
                 <div
                   key={rate.title}
-                  className="p-8 rounded-3xl bg-black border border-gold/30 flex flex-col justify-between space-y-6"
+                  className="p-8 rounded-none bg-white/[0.03] border border-white/20 flex flex-col justify-between space-y-6"
                 >
                   <div className="space-y-3">
-                    <span className="inline-block px-3 py-1 rounded-full bg-gold/15 text-gold text-[11px] font-bold">
+                    <span className="inline-block px-3 py-1 rounded-none border border-gold/30 bg-gold/15 text-gold text-[11px] font-bold">
                       {rate.badge}
                     </span>
                     <h3 className="text-2xl font-bold text-white">{rate.title}</h3>
@@ -583,21 +587,23 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
                 {PRICING_FACTORS.map((factor) => (
                   <div
                     key={factor.no}
-                    className="p-6 rounded-2xl bg-neutral-950 border border-white/10 flex items-start gap-4"
+                    className="p-6 rounded-none bg-[#0B0E14] border border-white/15 flex items-start gap-4"
                   >
                     <span className="font-cinzel text-2xl font-black text-gold shrink-0">
                       {factor.no}
                     </span>
                     <div className="space-y-1.5">
                       <h4 className="text-base font-bold text-white">{factor.title}</h4>
-                      <p className="text-sm text-gray-400 leading-relaxed">{factor.desc}</p>
+                      <p className="text-sm text-gray-400 leading-relaxed pt-2 border-t border-white/10">
+                        {factor.desc}
+                      </p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="p-8 rounded-3xl bg-black border border-gold/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="p-8 rounded-none bg-white/[0.03] border border-gold/35 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-gold text-xs font-bold uppercase tracking-wider">
                   <ShieldCheck className="w-4 h-4" />
@@ -612,7 +618,7 @@ const ServicesPage = ({ section = 'overview' }: { section?: ServiceSectionKey })
               </div>
               <a
                 href="tel:010-2276-0258"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gold text-black text-xs font-bold hover:bg-gold-light transition-colors shrink-0"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-none bg-gold text-black text-xs font-bold hover:bg-gold-light transition-colors shrink-0"
               >
                 <Phone className="w-4 h-4" />
                 <span>긴급 전화 상담 연결</span>

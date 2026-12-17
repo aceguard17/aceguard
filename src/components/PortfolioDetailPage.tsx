@@ -86,9 +86,9 @@ const PortfolioDetailPage = () => {
       <div className="min-h-screen bg-[#00050D] font-sans text-white">
         <Navbar />
         <main className="max-w-4xl mx-auto px-6 pt-32 pb-24 animate-pulse space-y-6">
-          <div className="h-5 bg-[#111622] rounded w-24" />
-          <div className="h-12 bg-[#111622] rounded w-3/4" />
-          <div className="aspect-[16/9] bg-[#0B0F17] border border-white/10 rounded-2xl" />
+          <div className="h-5 bg-[#111622] rounded-none w-24" />
+          <div className="h-12 bg-[#111622] rounded-none w-3/4" />
+          <div className="aspect-[16/9] bg-[#0B0E14] border border-white/15 rounded-none" />
         </main>
         <Footer />
       </div>
@@ -105,7 +105,7 @@ const PortfolioDetailPage = () => {
             <p className="text-sm text-gray-400">{error}</p>
             <Link
               to="/case"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#D4AF37] text-black font-bold text-sm hover:brightness-110 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-[#D4AF37] text-black font-bold text-sm hover:brightness-110 transition-all"
             >
               <ArrowLeft className="w-4 h-4" />
               목록으로 돌아가기
@@ -172,7 +172,7 @@ const PortfolioDetailPage = () => {
           {/* Header */}
           <header className="space-y-6 mb-12">
             <div className="flex flex-wrap gap-3">
-              <span className="px-3 py-1 bg-[#111622] border border-[#D4AF37]/30 text-[11px] font-bold text-[#D4AF37] rounded-md uppercase tracking-wider">
+              <span className="px-3 py-1 bg-white/[0.03] border border-[#D4AF37]/30 text-[11px] font-bold text-[#D4AF37] rounded-none uppercase tracking-wider">
                 {item.category}
               </span>
             </div>
@@ -181,7 +181,7 @@ const PortfolioDetailPage = () => {
             </h1>
 
             {/* Project Overview Box */}
-            <div className="p-6 rounded-2xl bg-[#0B0F17] border border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="p-6 rounded-none bg-[#0B0E14] border border-white/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {item.client_name && (
                 <div className="flex items-center gap-2.5 text-sm text-gray-300">
                   <User className="w-4 h-4 text-[#D4AF37] shrink-0" />
@@ -227,7 +227,7 @@ const PortfolioDetailPage = () => {
 
           {/* Content Description */}
           <section className="mb-20 space-y-8">
-            <div className="p-6 rounded-2xl bg-[#0B0F17] border border-white/10 border-l-4 border-l-[#D4AF37]">
+            <div className="p-6 rounded-none bg-white/[0.03] border border-white/15 border-l-4 border-l-[#D4AF37]">
               <p className="text-lg md:text-xl text-[#E5E7EB] font-medium leading-relaxed">
                 {item.summary}
               </p>
@@ -250,7 +250,7 @@ const PortfolioDetailPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  className="rounded-2xl overflow-hidden shadow-2xl bg-[#0B0F17] border border-white/10"
+                  className="rounded-none overflow-hidden shadow-2xl bg-[#0B0E14] border border-white/15"
                 >
                   <img
                     src={img}
@@ -269,7 +269,7 @@ const PortfolioDetailPage = () => {
             <button
               type="button"
               onClick={() => navigate('/case')}
-              className="px-7 py-3 bg-[#111622] border border-white/15 text-white rounded-xl font-bold hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all flex items-center gap-2 text-sm cursor-pointer"
+              className="px-7 py-3 bg-white/[0.03] border border-white/20 text-white rounded-none font-bold hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all flex items-center gap-2 text-sm cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               목록으로
@@ -278,7 +278,7 @@ const PortfolioDetailPage = () => {
               <button
                 type="button"
                 onClick={handleShare}
-                className="px-5 py-3 bg-[#0B0F17] border border-white/15 rounded-xl hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all flex items-center gap-2 text-sm font-medium text-gray-300 cursor-pointer"
+                className="px-5 py-3 bg-[#0B0E14] border border-white/20 rounded-none hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all flex items-center gap-2 text-sm font-medium text-gray-300 cursor-pointer"
                 aria-label="Share"
               >
                 <Share2 className="w-4 h-4" />
@@ -286,7 +286,7 @@ const PortfolioDetailPage = () => {
               </button>
               <Link
                 to="/about"
-                className="px-7 py-3 bg-[#D4AF37] text-black rounded-xl font-bold hover:brightness-110 transition-all text-center text-sm"
+                className="px-7 py-3 bg-[#D4AF37] text-black rounded-none font-bold hover:brightness-110 transition-all text-center text-sm"
               >
                 에이스가드 소개 보기
               </Link>

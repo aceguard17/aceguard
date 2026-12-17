@@ -156,7 +156,7 @@ const ColumnPage = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="가이드 제목, 키워드 검색"
-              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#0B0F17] border border-white/10 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-[#D4AF37] transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-none bg-[#0B0E14] border border-white/15 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-[#D4AF37] transition-colors"
             />
           </div>
         </div>
@@ -168,10 +168,10 @@ const ColumnPage = () => {
               key={cat}
               type="button"
               onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-bold cursor-pointer transition-colors ${
+              className={`px-4 py-2 rounded-none text-xs font-bold cursor-pointer transition-colors ${
                 activeCategory === cat
-                  ? 'bg-[#D4AF37] text-black'
-                  : 'bg-[#0B0F17] text-gray-300 border border-white/10 hover:border-[#D4AF37]/50 hover:text-[#D4AF37]'
+                  ? 'bg-[#D4AF37] text-black border border-[#D4AF37]'
+                  : 'bg-[#0B0E14] text-gray-300 border border-white/15 hover:border-[#D4AF37]/60 hover:text-[#D4AF37]'
               }`}
             >
               {cat}
@@ -184,22 +184,22 @@ const ColumnPage = () => {
             {[0, 1, 2].map((idx) => (
               <div
                 key={idx}
-                className="animate-pulse space-y-4 p-4 rounded-2xl bg-[#0B0F17] border border-white/10"
+                className="animate-pulse space-y-4 p-4 rounded-none bg-[#0B0E14] border border-white/15"
               >
-                <div className="aspect-[16/10] bg-[#111622] rounded-xl" />
-                <div className="h-4 bg-[#111622] rounded w-1/3" />
-                <div className="h-6 bg-[#111622] rounded w-3/4" />
-                <div className="h-4 bg-[#111622] rounded w-full" />
+                <div className="aspect-[16/10] bg-[#111622] rounded-none" />
+                <div className="h-4 bg-[#111622] rounded-none w-1/3" />
+                <div className="h-6 bg-[#111622] rounded-none w-3/4" />
+                <div className="h-4 bg-[#111622] rounded-none w-full" />
               </div>
             ))}
           </div>
         ) : error ? (
-          <div className="py-20 text-center bg-[#0B0F17] rounded-2xl border border-white/10 px-6">
+          <div className="py-20 text-center bg-[#0B0E14] rounded-none border border-white/15 px-6">
             <p className="text-gray-200 font-medium mb-2">칼럼 목록을 불러올 수 없습니다.</p>
             <p className="text-sm text-gray-400">{error}</p>
           </div>
         ) : filteredColumns.length === 0 ? (
-          <div className="py-20 text-center bg-[#0B0F17] rounded-2xl border border-white/10 px-6">
+          <div className="py-20 text-center bg-[#0B0E14] rounded-none border border-white/15 px-6">
             <p className="text-gray-400 font-medium">조건에 맞는 가이드 칼럼이 없습니다.</p>
           </div>
         ) : (
@@ -214,10 +214,10 @@ const ColumnPage = () => {
               >
                 <Link
                   to={`/guide/${encodeURIComponent(column.slug)}`}
-                  className="block h-full rounded-2xl border border-white/10 bg-[#0B0F17] hover:border-[#D4AF37]/50 overflow-hidden transition-all duration-300 shadow-xl"
+                  className="block h-full rounded-none border border-white/15 bg-[#0B0E14] hover:border-[#D4AF37]/60 overflow-hidden transition-all duration-300 shadow-xl"
                 >
                   <header>
-                    <div className="aspect-[16/10] bg-[#111622] overflow-hidden relative">
+                    <div className="aspect-[16/10] bg-[#111622] rounded-none overflow-hidden relative">
                       <img
                         src={column.image_url || DEFAULT_COLUMN_IMAGE}
                         alt={`에이스가드 ${column.category ? `${column.category} ` : ''}가이드 - ${
@@ -225,9 +225,9 @@ const ColumnPage = () => {
                         }`}
                         className="w-full h-full object-cover opacity-80 grayscale group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F17]/85 via-transparent to-black/20" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0E14]/85 via-transparent to-black/20" />
                       <div className="absolute top-4 left-4">
-                        <span className="px-3 py-1 bg-black/80 backdrop-blur-md border border-[#D4AF37]/30 text-[10px] font-bold text-[#D4AF37] rounded-md uppercase tracking-wider">
+                        <span className="px-3 py-1 bg-black/80 backdrop-blur-md border border-[#D4AF37]/30 text-[10px] font-bold text-[#D4AF37] rounded-none uppercase tracking-wider">
                           {column.category}
                         </span>
                       </div>
