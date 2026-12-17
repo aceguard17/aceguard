@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
     <linearGradient id="shieldGold" x1="15%" y1="0%" x2="85%" y2="100%">
-      <stop offset="0%" stop-color="#FCE89B" />
-      <stop offset="45%" stop-color="#D4AF37" />
-      <stop offset="100%" stop-color="#B68B1B" />
+      <stop offset="0%" stop-color="#F2D980" />
+      <stop offset="48%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#A88116" />
     </linearGradient>
   </defs>
-  <path
-    d="M32 4 L56 12.5 V30.5 C56 46 45.8 55.6 32 60 C18.2 55.6 8 46 8 30.5 V12.5 Z"
-    fill="url(#shieldGold)"
-    stroke="#8A6710"
-    stroke-width="1.5"
-    stroke-linejoin="round"
-  />
-  <path
-    d="M32 15 L17.5 45.5 H23.2 L25.5 39.8 H38.5 L40.8 45.5 H46.5 L32 15 Z M27.3 34.8 L32 23.8 L36.7 34.8 Z"
-    fill="#000000"
-    fill-rule="evenodd"
-  />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#00050D" stroke="#D4AF37" stroke-width="1.5" stroke-opacity="0.35" />
+  <g transform="translate(5.12 5.12) scale(0.84)">
+    <path
+      d="M32 4 L56 12.5 V30.5 C56 46 45.8 55.6 32 60 C18.2 55.6 8 46 8 30.5 V12.5 Z"
+      fill="url(#shieldGold)"
+    />
+    <path
+      d="M32 15 L17.5 45.5 H23.2 L25.5 39.8 H38.5 L40.8 45.5 H46.5 L32 15 Z M27.3 34.8 L32 23.8 L36.7 34.8 Z"
+      fill="#00050D"
+      fill-rule="evenodd"
+    />
+  </g>
 </svg>
