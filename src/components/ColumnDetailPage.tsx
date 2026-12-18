@@ -115,7 +115,7 @@ const ColumnDetailPage = () => {
 
   const faqs = parseFaqList(column.faq_json);
   const canonicalPath = `/guide/${encodeURIComponent(column.slug)}`;
-  const canonicalUrl = `https://www.aceguard.kr${canonicalPath}`;
+  const canonicalUrl = `https://aceguard.kr${canonicalPath}`;
   const seoTitle = column.meta_title?.trim() || column.title;
   const seoDescription = column.meta_description?.trim() || column.excerpt;
 

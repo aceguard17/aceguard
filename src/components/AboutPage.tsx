@@ -194,22 +194,74 @@ const CERTIFICATIONS_AND_LICENSES: CertificationItem[] = [
       '신변보호업·시설경비업 등 경비업법상 인력·자본·시설 요건을 모두 충족한 정식 경호전문법인 허가증입니다.',
   },
   {
+    badge: 'OFFICIAL REGISTRATION',
+    title: '법인 사업자등록증',
+    issuer: '대한민국 국세청',
+    referenceNo: '684-81-00576',
+    dateLabel: '2017년 1월 19일',
+    description:
+      '주식회사 에이스가드(대표이사 이현석)의 정식 법인 사업자등록증입니다.',
+    imageUrl: `${R2_BASE}/aceguard_business_registration.webp`,
+  },
+  {
+    badge: 'BUSINESS REPORT',
+    title: '영업신고증',
+    issuer: '관할 행정청',
+    referenceNo: '정식 영업신고 완료',
+    dateLabel: '공식 인가',
+    description:
+      '관련 법령 기준에 따라 적법하게 신고·수리된 공식 영업신고증입니다.',
+    imageUrl: `${R2_BASE}/aceguard_business_report_certificate.webp`,
+  },
+  {
     badge: 'INSURANCE GUARANTEE',
-    title: '영업배상책임공제 가입증명서',
+    title: '영업배상책임 공제증권',
     issuer: '한국경비협회 공제사업단',
     referenceNo: '공제 가입 완료',
     dateLabel: '현장 배상 보증',
     description:
       '경호·경비 수행 중 발생할 수 있는 제3자 신체·재물 손해에 대비해 영업배상책임공제에 가입되어 있습니다.',
+    imageUrl: `${R2_BASE}/aceguard_deduction_certificate.webp`,
+  },
+  {
+    badge: 'DIRECT PRODUCTION · SECURITY',
+    title: '직접생산확인증명서 (시설물경비)',
+    issuer: '중소기업유통센터',
+    referenceNo: '시설물경비서비스',
+    dateLabel: '공공조달 인증',
+    description:
+      '시설물경비서비스 분야의 직접생산 수행 역량과 인력·장비 기준을 충족한 공식 증명서입니다.',
+    imageUrl: `${R2_BASE}/aceguard_direct_production_security.webp`,
+  },
+  {
+    badge: 'DIRECT PRODUCTION · SANITATION',
+    title: '직접생산확인증명서 (위생관리)',
+    issuer: '중소기업유통센터',
+    referenceNo: '건물위생관리서비스',
+    dateLabel: '공공조달 인증',
+    description:
+      '건물 및 시설 위생관리서비스 분야의 직접생산 자격을 인증받은 공식 증명서입니다.',
+    imageUrl: `${R2_BASE}/aceguard_direct_production_cleaning.webp`,
+  },
+  {
+    badge: 'EXECUTIVE TRAINING',
+    title: '경비업 책임자 교육 수료증',
+    issuer: '경비업 법정 교육기관',
+    referenceNo: '책임자 교육 수료',
+    dateLabel: '법정 이수 완료',
+    description:
+      '경비업법 기준에 따른 책임자 전문 직무·현장 통제 교육 과정을 이수한 공식 수료증입니다.',
+    imageUrl: `${R2_BASE}/aceguard_manager_training_certificate.webp`,
   },
   {
     badge: 'ASSOCIATION & APPOINTMENT',
-    title: '한국경비협회 회원증 및 경기지방협회장 임명장',
+    title: '한국경비협회 경기지방협회 임명장',
     issuer: '사단법인 한국경비협회',
-    referenceNo: '경기지방협회장 임명',
+    referenceNo: '경기지방협회 임명',
     dateLabel: '2025년 4월 3일',
     description:
-      '사단법인 한국경비협회 정회원 자격과 함께 2025년 4월 3일 이현석 대표이사가 경기지방협회장으로 공식 임명되었습니다.',
+      '사단법인 한국경비협회 정회원 자격과 함께 이현석 대표이사가 경기지방협회장으로 공식 임명되었습니다.',
+    imageUrl: `${R2_BASE}/aceguard_security_assoc_appointment.webp`,
   },
   {
     badge: 'NATIONAL ASSEMBLY AWARD',
@@ -613,7 +665,7 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {CERTIFICATIONS_AND_LICENSES.map((cert) => (
               <div
                 key={cert.title}
@@ -632,7 +684,7 @@ const AboutPage = ({ section = 'overview' }: { section?: AboutSectionKey }) => {
                       <img
                         src={cert.imageUrl}
                         alt={`에이스가드 ${cert.title} (${cert.referenceNo}) 공식 인증 스캔본`}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-contain bg-black p-2"
                       />
                     </div>
                   ) : (

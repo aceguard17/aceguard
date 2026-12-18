@@ -33,7 +33,7 @@ const SEO: React.FC<SEOProps> = ({
   const defaultDescription =
     '에이스가드(Ace Guard)는 경찰청 허가 제2088호 경호전문법인으로서 VIP 신변보호, 행사·공연 경호, 기업 의전, 시설·특수 경비 서비스를 제공합니다.';
   const siteDescription = description || defaultDescription;
-  const siteUrl = 'https://www.aceguard.kr';
+  const siteUrl = 'https://aceguard.kr';
   const canonicalUrl = canonical
     ? canonical.startsWith('http')
       ? canonical

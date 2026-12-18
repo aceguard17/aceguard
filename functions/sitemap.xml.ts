@@ -18,9 +18,8 @@ function toIsoDate(raw?: string | null): string {
   return parsed.toISOString();
 }
 
-export const onRequestGet: PagesFunction = async ({ request, env }) => {
-  const requestOrigin = new URL(request.url).origin;
-  const baseUrl = requestOrigin.includes('localhost') ? 'https://www.aceguard.kr' : requestOrigin;
+export const onRequestGet: PagesFunction = async ({ env }) => {
+  const baseUrl = 'https://aceguard.kr';
 
   const staticRoutes = [
     { path: '/', changefreq: 'weekly', priority: '1.0' },

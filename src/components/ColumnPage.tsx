@@ -95,7 +95,7 @@ const ColumnPage = () => {
                 headline: col.title,
                 description: col.excerpt,
                 ...(col.image_url ? { image: col.image_url } : {}),
-                url: `https://www.aceguard.kr/guide/${encodeURIComponent(col.slug)}`,
+                url: `https://aceguard.kr/guide/${encodeURIComponent(col.slug)}`,
                 author: {
                   '@type': 'Organization',
                   name: col.author || '에이스가드',

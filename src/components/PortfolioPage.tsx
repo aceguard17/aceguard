@@ -92,7 +92,7 @@ const PortfolioPage = () => {
                 name: item.title,
                 description: item.summary,
                 ...(item.thumbnail_url ? { image: item.thumbnail_url } : {}),
-                url: `https://www.aceguard.kr/case/${encodeURIComponent(item.slug)}`,
+                url: `https://aceguard.kr/case/${encodeURIComponent(item.slug)}`,
                 author: {
                   '@type': 'Organization',
                   name: '에이스가드',

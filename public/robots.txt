@@ -40,4 +40,4 @@ User-agent: Google-Extended
 Allow: /
 Disallow: /admin
 
-Sitemap: https://www.aceguard.kr/sitemap.xml
+Sitemap: https://aceguard.kr/sitemap.xml

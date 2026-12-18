@@ -276,7 +276,7 @@ export const onRequest: PagesFunction = async (context) => {
     }
 
     const originalHtml = await response.text();
-    const canonicalOrigin = 'https://www.aceguard.kr';
+    const canonicalOrigin = 'https://aceguard.kr';
     const modifiedHtml = injectMetaAndContent(originalHtml, {
       title: staticMeta.title,
       description: staticMeta.description,
@@ -306,7 +306,7 @@ export const onRequest: PagesFunction = async (context) => {
     return response;
   }
 
-  const origin = url.origin.includes('localhost') ? 'https://www.aceguard.kr' : url.origin;
+  const origin = 'https://aceguard.kr';
   const userAgent = request.headers.get('User-Agent') || '';
   const isBot = BOT_UA_PATTERN.test(userAgent);
 
